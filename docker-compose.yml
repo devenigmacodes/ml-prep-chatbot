@@ -1,0 +1,18 @@
+version: "3.9"
+
+services:
+  ml-prep-chatbot:
+    build: .
+    image: ml-prep-chatbot:latest
+    container_name: ml-prep-chatbot
+    ports:
+      - "8000:8000"
+    environment:
+      - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY:-}
+      - LLM_MODEL=${LLM_MODEL:-claude-sonnet-4-6}
+      - SESSION_TTL_HOURS=${SESSION_TTL_HOURS:-24}
+      - HIGH_CARDINALITY_THRESHOLD=${HIGH_CARDINALITY_THRESHOLD:-20}
+      - MISSING_DROP_COLUMN_THRESHOLD=${MISSING_DROP_COLUMN_THRESHOLD:-0.6}
+    volumes:
+      - ./data/sessions:/code/data/sessions
+    restart: unless-stopped
