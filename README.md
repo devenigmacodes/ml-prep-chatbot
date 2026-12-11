@@ -49,7 +49,13 @@ This is a **hybrid system**, deliberately:
 
 ```bash
 curl -X POST localhost:8000/upload -F "file=@data.csv"
-# -> {"session_id": "abc123", ...}
+# age,monthly_spend,churned
+22,299,0
+28,499,0
+35,699,1
+41,899,1
+26,349,0
+50,999,1
 
 curl -X POST localhost:8000/chat -H "Content-Type: application/json" \
   -d '{"session_id":"abc123","algorithm":"random_forest","target_column":"churned"}'
